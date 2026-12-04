@@ -41,7 +41,6 @@ npm run serve
 - Site settings, social links, and colors: `src/config.js`
 - Hero and about sections: `content/hero/index.md`, `content/about/index.md`
 - Projects: `content/projects/`
-- Featured projects: `content/featured/`
 
 ## License
 

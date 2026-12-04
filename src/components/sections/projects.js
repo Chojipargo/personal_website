@@ -140,14 +140,14 @@ const Projects = ({ data }) => {
 
   const GRID_LIMIT = 9;
   const projects = data.filter(({ node }) => node);
-  const firstSix = projects.slice(0, GRID_LIMIT);
-  const projectsToShow = showMore ? projects : firstSix;
+  const firstProjects = projects.slice(0, GRID_LIMIT);
+  const projectsToShow = showMore ? projects : firstProjects;
 
   return (
-    <StyledContainer>
-      <StyledTitle ref={revealTitle}>Other Noteworthy Projects</StyledTitle>
+    <StyledContainer id="projects">
+      <StyledTitle ref={revealTitle}>Projects I&apos;ve Built</StyledTitle>
       <StyledArchiveLink to="/archive" ref={revealArchiveLink}>
-        View Complete List of Projects/Codes
+        View All Projects
       </StyledArchiveLink>
 
       <StyledGrid>
@@ -216,9 +216,11 @@ const Projects = ({ data }) => {
         </TransitionGroup>
       </StyledGrid>
 
-      <StyledMoreButton onClick={() => setShowMore(!showMore)}>
-        Show {showMore ? 'Less' : 'More'}
-      </StyledMoreButton>
+      {projects.length > GRID_LIMIT && (
+        <StyledMoreButton onClick={() => setShowMore(!showMore)}>
+          Show {showMore ? 'Less' : 'More'}
+        </StyledMoreButton>
+      )}
     </StyledContainer>
   );
 };

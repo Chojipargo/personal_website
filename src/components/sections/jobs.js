@@ -223,7 +223,7 @@ const Jobs = ({ data }) => {
         {data &&
           data.map(({ node }, i) => {
             const { frontmatter, html } = node;
-            const { title, url, company, range } = frontmatter;
+            const { title, url, company, range, location } = frontmatter;
             return (
               <StyledTabContent
                 key={i}
@@ -237,13 +237,18 @@ const Jobs = ({ data }) => {
                   <span>{title}</span>
                   <StyledCompany>
                     <span>&nbsp;@&nbsp;</span>
-                    <a href={url} target="_blank" rel="nofollow noopener noreferrer">
-                      {company}
-                    </a>
+                    {url ? (
+                      <a href={url} target="_blank" rel="nofollow noopener noreferrer">
+                        {company}
+                      </a>
+                    ) : (
+                      <span>{company}</span>
+                    )}
                   </StyledCompany>
                 </StyledJobTitle>
                 <StyledJobDetails>
                   <span>{range}</span>
+                  {location && <span> &middot; {location}</span>}
                 </StyledJobDetails>
                 <div dangerouslySetInnerHTML={{ __html: html }} />
               </StyledTabContent>
